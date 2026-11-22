@@ -1,0 +1,15 @@
+node_modules/
+artifacts/
+cache/
+.env
+__pycache__/
+*.pyc
+.venv/
+coverage/
+coverage.json
+typechain-types/
+besu/data/
+zk/build/*.r1cs
+zk/build/*.sym
+zk/build/*.ptau
+zk/build/*_0000.zkey
