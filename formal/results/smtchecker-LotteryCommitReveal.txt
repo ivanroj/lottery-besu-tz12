@@ -1,0 +1,132 @@
+Warning: CHC: Overflow (resulting value larger than 2**256 - 1) might happen here.
+  --> contracts/LotteryCommitReveal.sol:79:30:
+   |
+79 |         require(msg.value == ticketPrice + deposit, "Wrong payment");
+   |                              ^^^^^^^^^^^^^^^^^^^^^
+
+Warning: CHC: Overflow (resulting value larger than 2**256 - 1) might happen here.
+  --> contracts/LotteryCommitReveal.sol:96:9:
+   |
+96 |         pendingWithdrawals[msg.sender] += deposit;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning: CHC: Overflow (resulting value larger than 2**256 - 1) might happen here.
+   --> contracts/LotteryCommitReveal.sol:110:44:
+    |
+110 |             for (uint256 i = 0; i < total; i++) {
+    |                                            ^^^
+
+Warning: CHC: Out of bounds access might happen here.
+   --> contracts/LotteryCommitReveal.sol:111:36:
+    |
+111 |                 pendingWithdrawals[players[i]] += ticketPrice + deposit;
+    |                                    ^^^^^^^^^^
+
+Warning: CHC: Overflow (resulting value larger than 2**256 - 1) might happen here.
+   --> contracts/LotteryCommitReveal.sol:111:51:
+    |
+111 |                 pendingWithdrawals[players[i]] += ticketPrice + deposit;
+    |                                                   ^^^^^^^^^^^^^^^^^^^^^
+
+Warning: CHC: Overflow (resulting value larger than 2**256 - 1) might happen here.
+   --> contracts/LotteryCommitReveal.sol:111:17:
+    |
+111 |                 pendingWithdrawals[players[i]] += ticketPrice + deposit;
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning: CHC: Overflow (resulting value larger than 2**256 - 1) might happen here.
+   --> contracts/LotteryCommitReveal.sol:117:29:
+    |
+117 |             uint256 prize = total * ticketPrice;
+    |                             ^^^^^^^^^^^^^^^^^^^
+
+Warning: CHC: Underflow (resulting value less than 0) might happen here.
+   --> contracts/LotteryCommitReveal.sol:118:34:
+    |
+118 |             uint256 forfeited = (total - n) * deposit;
+    |                                  ^^^^^^^^^
+
+Warning: CHC: Overflow (resulting value larger than 2**256 - 1) might happen here.
+   --> contracts/LotteryCommitReveal.sol:118:33:
+    |
+118 |             uint256 forfeited = (total - n) * deposit;
+    |                                 ^^^^^^^^^^^^^^^^^^^^^
+
+Warning: CHC: Division by zero might happen here.
+   --> contracts/LotteryCommitReveal.sol:119:29:
+    |
+119 |             uint256 index = uint256(seed) % n;
+    |                             ^^^^^^^^^^^^^^^^^
+
+Warning: CHC: Out of bounds access might happen here.
+   --> contracts/LotteryCommitReveal.sol:120:22:
+    |
+120 |             winner = revealed[index];
+    |                      ^^^^^^^^^^^^^^^
+
+Warning: CHC: Division by zero might happen here.
+   --> contracts/LotteryCommitReveal.sol:122:33:
+    |
+122 |                 uint256 share = forfeited / n;
+    |                                 ^^^^^^^^^^^^^
+
+Warning: CHC: Overflow (resulting value larger than 2**256 - 1) might happen here.
+   --> contracts/LotteryCommitReveal.sol:123:44:
+    |
+123 |                 for (uint256 i = 0; i < n; i++) {
+    |                                            ^^^
+
+Warning: CHC: Out of bounds access might happen here.
+   --> contracts/LotteryCommitReveal.sol:124:40:
+    |
+124 |                     pendingWithdrawals[revealed[i]] += share;
+    |                                        ^^^^^^^^^^^
+
+Warning: CHC: Overflow (resulting value larger than 2**256 - 1) might happen here.
+   --> contracts/LotteryCommitReveal.sol:124:21:
+    |
+124 |                     pendingWithdrawals[revealed[i]] += share;
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning: CHC: Overflow (resulting value larger than 2**256 - 1) might happen here.
+   --> contracts/LotteryCommitReveal.sol:126:38:
+    |
+126 |                 prize += forfeited - share * n; // неделимый остаток
+    |                                      ^^^^^^^^^
+
+Warning: CHC: Underflow (resulting value less than 0) might happen here.
+   --> contracts/LotteryCommitReveal.sol:126:26:
+    |
+126 |                 prize += forfeited - share * n; // неделимый остаток
+    |                          ^^^^^^^^^^^^^^^^^^^^^
+
+Warning: CHC: Overflow (resulting value larger than 2**256 - 1) might happen here.
+   --> contracts/LotteryCommitReveal.sol:126:17:
+    |
+126 |                 prize += forfeited - share * n; // неделимый остаток
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning: CHC: Overflow (resulting value larger than 2**256 - 1) might happen here.
+   --> contracts/LotteryCommitReveal.sol:128:13:
+    |
+128 |             pendingWithdrawals[winner] += prize;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning: CHC: Overflow (resulting value larger than 2**256 - 1) might happen here.
+   --> contracts/LotteryCommitReveal.sol:155:9:
+    |
+155 |         round += 1;
+    |         ^^^^^^^^^^
+
+Warning: CHC: Overflow (resulting value larger than 2**256 - 1) happens here.
+   --> contracts/LotteryCommitReveal.sol:156:26:
+    |
+156 |         commitDeadline = block.number + commitBlocks;
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning: CHC: Overflow (resulting value larger than 2**256 - 1) happens here.
+   --> contracts/LotteryCommitReveal.sol:157:26:
+    |
+157 |         revealDeadline = commitDeadline + revealBlocks;
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+

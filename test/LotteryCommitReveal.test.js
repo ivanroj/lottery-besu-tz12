@@ -4,6 +4,7 @@ const { mine } = require("@nomicfoundation/hardhat-network-helpers");
 
 const TICKET = ethers.parseEther("0.01");
 const DEPOSIT = ethers.parseEther("0.05");
+const MAX_PLAYERS = 6;
 const COMMIT_BLOCKS = 20;
 const REVEAL_BLOCKS = 20;
 
@@ -23,7 +24,7 @@ describe("LotteryCommitReveal (защищённая версия)", function () 
 
   beforeEach(async function () {
     signers = await ethers.getSigners();
-    lottery = await (await ethers.getContractFactory("LotteryCommitReveal")).deploy(TICKET, DEPOSIT, COMMIT_BLOCKS, REVEAL_BLOCKS);
+    lottery = await (await ethers.getContractFactory("LotteryCommitReveal")).deploy(TICKET, DEPOSIT, COMMIT_BLOCKS, REVEAL_BLOCKS, MAX_PLAYERS);
   });
 
   it("makeCommitment совпадает с вычислением вне сети", async function () {
@@ -89,7 +90,18 @@ describe("LotteryCommitReveal (защищённая версия)", function () 
     const winner = await lottery.winner();
     expect([signers[1].address, signers[2].address]).to.include(winner);
     expect(await lottery.pendingWithdrawals(signers[3].address)).to.equal(0n);
-    expect(await lottery.pendingWithdrawals(winner)).to.equal(DEPOSIT + TICKET * 3n + DEPOSIT);
+    // Изъятый залог делится поровну между раскрывшимися и не увеличивает приз.
+    const loser = winner === signers[1].address ? signers[2].address : signers[1].address;
+    expect(await lottery.pendingWithdrawals(winner)).to.equal(DEPOSIT + TICKET * 3n + DEPOSIT / 2n);
+    expect(await lottery.pendingWithdrawals(loser)).to.equal(DEPOSIT + DEPOSIT / 2n);
+    expect(await ethers.provider.getBalance(lottery.target)).to.equal((TICKET + DEPOSIT) * 3n);
+  });
+
+  it("число участников раунда ограничено maxPlayers", async function () {
+    await enterAll([1, 2, 3, 4, 5, 6]);
+    await expect(
+      lottery.connect(signers[7]).enter(commitmentOf(signers[7].address, secretOf(7)), { value: TICKET + DEPOSIT })
+    ).to.be.revertedWith("Round is full");
   });
 
   it("если никто не раскрылся, раунд отменяется и все взносы возвращаются", async function () {

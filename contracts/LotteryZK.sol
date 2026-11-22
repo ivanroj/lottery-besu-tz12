@@ -15,6 +15,9 @@ interface IGroth16Verifier {
 ///         commitment = Poseidon(seed). После закрытия продаж он обязан предъявить
 ///         доказательство с нулевым разглашением того, что индекс победителя равен
 ///         Poseidon(seed, entropy) mod n. Зерно seed при этом остаётся секретным.
+///         Публичная энтропия entropy складывается из адресов участников и хеша
+///         «якорного» блока, следующего за закрытием продаж: организатор не знает его
+///         заранее и потому не может подобрать исход, дописав в конец «своего» участника.
 /// @dev Рассчитан на permissioned-сеть (Hyperledger Besu), где block.prevrandao
 ///      не является источником случайности, а организатор — известное лицо с залогом.
 contract LotteryZK {
@@ -23,6 +26,8 @@ contract LotteryZK {
     uint256 public immutable ticketPrice;
     uint256 public immutable entryBlocks;
     uint256 public immutable drawBlocks;
+    uint256 public immutable maxPlayers; // ограничивает цикл выплат в cancel() и выигрыш от сговора
+    uint256 public immutable minBond; // минимальный залог организатора
 
     uint256 public round;
     uint256 public commitment; // Poseidon(seed)
@@ -41,14 +46,25 @@ contract LotteryZK {
     event WinnerPicked(uint256 indexed round, address indexed winner, uint256 winnerIndex, uint256 entropy, uint256 prize);
     event OperatorSlashed(uint256 indexed round, uint256 bond, uint256 playersCount);
 
-    constructor(address _verifier, uint256 _ticketPrice, uint256 _entryBlocks, uint256 _drawBlocks) {
-        require(_ticketPrice > 0, "Ticket price is zero");
-        require(_entryBlocks > 0 && _drawBlocks > 0, "Empty phase");
+    constructor(
+        address _verifier,
+        uint256 _ticketPrice,
+        uint256 _entryBlocks,
+        uint256 _drawBlocks,
+        uint256 _maxPlayers,
+        uint256 _minBond
+    ) {
+        require(_ticketPrice > 0 && _ticketPrice <= 1e30, "Bad ticket price");
+        require(_entryBlocks > 0 && _entryBlocks <= 1e9 && _drawBlocks >= 2, "Empty phase");
+        require(_drawBlocks <= 250, "Draw window exceeds blockhash depth");
+        require(_maxPlayers >= 2 && _maxPlayers < 2 ** 32, "Bad players limit");
         verifier = IGroth16Verifier(_verifier);
         operator = msg.sender;
         ticketPrice = _ticketPrice;
         entryBlocks = _entryBlocks;
         drawBlocks = _drawBlocks;
+        maxPlayers = _maxPlayers;
+        minBond = _minBond;
     }
 
     /// @notice Организатор открывает раунд: фиксирует обязательство и вносит залог.
@@ -56,6 +72,7 @@ contract LotteryZK {
         require(msg.sender == operator, "Only operator");
         require(!roundActive, "Round is active");
         require(_commitment != 0, "Empty commitment");
+        require(msg.value >= minBond, "Bond too small");
         round += 1;
         commitment = _commitment;
         bond = msg.value;
@@ -71,14 +88,23 @@ contract LotteryZK {
         require(roundActive, "No active round");
         require(block.number <= entryDeadline, "Entries are closed");
         require(msg.value == ticketPrice, "Wrong ticket price");
+        require(players.length < maxPlayers, "Round is full");
         entropyAcc = keccak256(abi.encodePacked(entropyAcc, msg.sender, players.length));
         players.push(msg.sender);
         emit Entered(round, msg.sender, players.length - 1);
     }
 
+    /// @notice Номер «якорного» блока: его хеш подмешивается в энтропию раунда.
+    function anchorBlock() public view returns (uint256) {
+        return entryDeadline + 1;
+    }
+
     /// @notice Публичная энтропия раунда как элемент поля BN254 (248 бит).
+    /// @dev Доступна, когда якорный блок уже создан (и не старше 256 блоков).
     function entropy() public view returns (uint256) {
-        return uint256(entropyAcc) >> 8;
+        bytes32 anchor = blockhash(anchorBlock());
+        require(anchor != bytes32(0), "Anchor block unavailable");
+        return uint256(keccak256(abi.encodePacked(entropyAcc, anchor))) >> 8;
     }
 
     /// @notice Розыгрыш: принимает индекс победителя и Groth16-доказательство его корректности.
@@ -89,7 +115,7 @@ contract LotteryZK {
         uint256[2] calldata pC
     ) external {
         require(roundActive, "No active round");
-        require(block.number > entryDeadline, "Entries are still open");
+        require(block.number > anchorBlock(), "Entries are still open");
         require(block.number <= drawDeadline, "Draw deadline passed");
         uint256 n = players.length;
         require(n > 0, "No players");

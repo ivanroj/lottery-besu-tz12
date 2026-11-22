@@ -1,0 +1,18 @@
+Warning: 'transfer' is deprecated and scheduled for removal. Use 'call{value: <amount>}("")' instead.
+  --> contracts/Lottery.sol:17:9:
+   |
+17 |         payable(winner).transfer(address(this).balance);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^
+
+Info: CHC: Division by zero check is safe!
+  --> contracts/Lottery.sol:15:25:
+   |
+15 |         uint256 index = uint256(block.prevrandao) % players.length;
+   |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Info: CHC: Out of bounds access check is safe!
+  --> contracts/Lottery.sol:16:18:
+   |
+16 |         winner = players[index];
+   |                  ^^^^^^^^^^^^^^
+

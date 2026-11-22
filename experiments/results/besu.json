@@ -1,0 +1,1115 @@
+{
+  "network": {
+    "client": "besu/v26.11.1/windows-x86_64/openjdk-java-25",
+    "chainId": 1337,
+    "validators": [
+      "0x2fd70a66feb0c98ac658d04b5a16609ca8ddc21a",
+      "0x406e85eef7e872c79bccfea356d834811603ce0e",
+      "0x4f70ff4636f0c4b84d13c9c77cba2211d448e18a",
+      "0xeacf3f32ed8927dac7ccf80ecf24bc0d475fd684"
+    ],
+    "peerCount": 3,
+    "accountsAllowlist": [
+      "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+      "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+      "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+      "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc"
+    ],
+    "blockPeriodsSec": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "proposers": [
+      "0x406e85eef7e872c79bccfea356d834811603ce0e",
+      "0x4f70ff4636f0c4b84d13c9c77cba2211d448e18a",
+      "0xeacf3f32ed8927dac7ccf80ecf24bc0d475fd684",
+      "0x2fd70a66feb0c98ac658d04b5a16609ca8ddc21a",
+      "0x406e85eef7e872c79bccfea356d834811603ce0e",
+      "0x4f70ff4636f0c4b84d13c9c77cba2211d448e18a",
+      "0xeacf3f32ed8927dac7ccf80ecf24bc0d475fd684",
+      "0x2fd70a66feb0c98ac658d04b5a16609ca8ddc21a",
+      "0x406e85eef7e872c79bccfea356d834811603ce0e",
+      "0x4f70ff4636f0c4b84d13c9c77cba2211d448e18a",
+      "0xeacf3f32ed8927dac7ccf80ecf24bc0d475fd684",
+      "0x2fd70a66feb0c98ac658d04b5a16609ca8ddc21a",
+      "0x406e85eef7e872c79bccfea356d834811603ce0e",
+      "0x4f70ff4636f0c4b84d13c9c77cba2211d448e18a",
+      "0xeacf3f32ed8927dac7ccf80ecf24bc0d475fd684",
+      "0x2fd70a66feb0c98ac658d04b5a16609ca8ddc21a",
+      "0x406e85eef7e872c79bccfea356d834811603ce0e",
+      "0x4f70ff4636f0c4b84d13c9c77cba2211d448e18a",
+      "0xeacf3f32ed8927dac7ccf80ecf24bc0d475fd684",
+      "0x2fd70a66feb0c98ac658d04b5a16609ca8ddc21a",
+      "0x406e85eef7e872c79bccfea356d834811603ce0e"
+    ],
+    "mixHashes": [
+      "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365"
+    ],
+    "difficulties": [
+      "0x1"
+    ]
+  },
+  "lottery": {
+    "address": "0xc3023a2c9f7B92d1dd19F488AF6Ee107a78Df9DB",
+    "deployGas": 216846,
+    "rounds": [
+      {
+        "n": 2,
+        "winnerIndex": 1,
+        "predictedIndex": 1,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "winner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "predictedWinner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "mixHash": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "difficulty": "0x1",
+        "proposer": "0x406e85eef7e872c79bccfea356d834811603ce0e",
+        "block": 1194,
+        "enterGas": [
+          48393,
+          65493
+        ],
+        "pickGas": 52778,
+        "pickLatencyMs": 2028,
+        "enterLatencyMs": [
+          2035,
+          2037
+        ]
+      },
+      {
+        "n": 2,
+        "winnerIndex": 1,
+        "predictedIndex": 1,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "winner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "predictedWinner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "mixHash": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "difficulty": "0x1",
+        "proposer": "0xeacf3f32ed8927dac7ccf80ecf24bc0d475fd684",
+        "block": 1196,
+        "enterGas": [
+          48393,
+          65493
+        ],
+        "pickGas": 36858,
+        "pickLatencyMs": 2029,
+        "enterLatencyMs": [
+          2038,
+          2036
+        ]
+      },
+      {
+        "n": 2,
+        "winnerIndex": 1,
+        "predictedIndex": 1,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "winner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "predictedWinner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "mixHash": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "difficulty": "0x1",
+        "proposer": "0x406e85eef7e872c79bccfea356d834811603ce0e",
+        "block": 1198,
+        "enterGas": [
+          48393,
+          65493
+        ],
+        "pickGas": 36858,
+        "pickLatencyMs": 1522,
+        "enterLatencyMs": [
+          2042,
+          2040
+        ]
+      },
+      {
+        "n": 2,
+        "winnerIndex": 1,
+        "predictedIndex": 1,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "winner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "predictedWinner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "mixHash": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "difficulty": "0x1",
+        "proposer": "0xeacf3f32ed8927dac7ccf80ecf24bc0d475fd684",
+        "block": 1200,
+        "enterGas": [
+          48393,
+          65493
+        ],
+        "pickGas": 36858,
+        "pickLatencyMs": 2026,
+        "enterLatencyMs": [
+          2033,
+          2032
+        ]
+      },
+      {
+        "n": 3,
+        "winnerIndex": 2,
+        "predictedIndex": 2,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "winner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "predictedWinner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "mixHash": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "difficulty": "0x1",
+        "proposer": "0x406e85eef7e872c79bccfea356d834811603ce0e",
+        "block": 1202,
+        "enterGas": [
+          48393,
+          48393,
+          65493
+        ],
+        "pickGas": 40897,
+        "pickLatencyMs": 2026,
+        "enterLatencyMs": [
+          2045,
+          2047,
+          2048
+        ]
+      },
+      {
+        "n": 3,
+        "winnerIndex": 2,
+        "predictedIndex": 2,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "winner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "predictedWinner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "mixHash": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "difficulty": "0x1",
+        "proposer": "0xeacf3f32ed8927dac7ccf80ecf24bc0d475fd684",
+        "block": 1204,
+        "enterGas": [
+          48393,
+          48393,
+          65493
+        ],
+        "pickGas": 40897,
+        "pickLatencyMs": 2024,
+        "enterLatencyMs": [
+          2040,
+          2043,
+          2042
+        ]
+      },
+      {
+        "n": 3,
+        "winnerIndex": 2,
+        "predictedIndex": 2,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "winner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "predictedWinner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "mixHash": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "difficulty": "0x1",
+        "proposer": "0x406e85eef7e872c79bccfea356d834811603ce0e",
+        "block": 1206,
+        "enterGas": [
+          48393,
+          48393,
+          65493
+        ],
+        "pickGas": 40897,
+        "pickLatencyMs": 2023,
+        "enterLatencyMs": [
+          2053,
+          2057,
+          2055
+        ]
+      },
+      {
+        "n": 3,
+        "winnerIndex": 2,
+        "predictedIndex": 2,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "winner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "predictedWinner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "mixHash": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "difficulty": "0x1",
+        "proposer": "0xeacf3f32ed8927dac7ccf80ecf24bc0d475fd684",
+        "block": 1208,
+        "enterGas": [
+          48393,
+          48393,
+          65493
+        ],
+        "pickGas": 40897,
+        "pickLatencyMs": 2030,
+        "enterLatencyMs": [
+          2050,
+          2052,
+          2053
+        ]
+      },
+      {
+        "n": 4,
+        "winnerIndex": 1,
+        "predictedIndex": 1,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "winner": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "predictedWinner": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "mixHash": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "difficulty": "0x1",
+        "proposer": "0x406e85eef7e872c79bccfea356d834811603ce0e",
+        "block": 1210,
+        "enterGas": [
+          48393,
+          48393,
+          48393,
+          65493
+        ],
+        "pickGas": 49176,
+        "pickLatencyMs": 1520,
+        "enterLatencyMs": [
+          2063,
+          2061,
+          2066,
+          2064
+        ]
+      },
+      {
+        "n": 4,
+        "winnerIndex": 1,
+        "predictedIndex": 1,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "winner": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "predictedWinner": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "mixHash": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "difficulty": "0x1",
+        "proposer": "0xeacf3f32ed8927dac7ccf80ecf24bc0d475fd684",
+        "block": 1212,
+        "enterGas": [
+          48393,
+          48393,
+          48393,
+          65493
+        ],
+        "pickGas": 46936,
+        "pickLatencyMs": 2024,
+        "enterLatencyMs": [
+          2055,
+          2061,
+          2057,
+          2059
+        ]
+      },
+      {
+        "n": 4,
+        "winnerIndex": 1,
+        "predictedIndex": 1,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "winner": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "predictedWinner": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "mixHash": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "difficulty": "0x1",
+        "proposer": "0x406e85eef7e872c79bccfea356d834811603ce0e",
+        "block": 1214,
+        "enterGas": [
+          48393,
+          48393,
+          48393,
+          65493
+        ],
+        "pickGas": 46936,
+        "pickLatencyMs": 2022,
+        "enterLatencyMs": [
+          2047,
+          2048,
+          2050,
+          2051
+        ]
+      },
+      {
+        "n": 4,
+        "winnerIndex": 1,
+        "predictedIndex": 1,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "winner": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "predictedWinner": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "mixHash": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "difficulty": "0x1",
+        "proposer": "0xeacf3f32ed8927dac7ccf80ecf24bc0d475fd684",
+        "block": 1216,
+        "enterGas": [
+          48393,
+          48393,
+          48393,
+          65493
+        ],
+        "pickGas": 46936,
+        "pickLatencyMs": 2025,
+        "enterLatencyMs": [
+          2054,
+          2056,
+          2058,
+          2060
+        ]
+      },
+      {
+        "n": 5,
+        "winnerIndex": 2,
+        "predictedIndex": 2,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "winner": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "predictedWinner": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "mixHash": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "difficulty": "0x1",
+        "proposer": "0x406e85eef7e872c79bccfea356d834811603ce0e",
+        "block": 1218,
+        "enterGas": [
+          48393,
+          48393,
+          48393,
+          48393,
+          65493
+        ],
+        "pickGas": 50976,
+        "pickLatencyMs": 2021,
+        "enterLatencyMs": [
+          2070,
+          2069,
+          2073,
+          2072,
+          2075
+        ]
+      },
+      {
+        "n": 5,
+        "winnerIndex": 2,
+        "predictedIndex": 2,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "winner": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "predictedWinner": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "mixHash": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "difficulty": "0x1",
+        "proposer": "0xeacf3f32ed8927dac7ccf80ecf24bc0d475fd684",
+        "block": 1220,
+        "enterGas": [
+          48393,
+          48393,
+          48393,
+          48393,
+          65493
+        ],
+        "pickGas": 50976,
+        "pickLatencyMs": 1522,
+        "enterLatencyMs": [
+          2066,
+          2064,
+          2067,
+          2068,
+          2069
+        ]
+      },
+      {
+        "n": 5,
+        "winnerIndex": 2,
+        "predictedIndex": 2,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "winner": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "predictedWinner": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "mixHash": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "difficulty": "0x1",
+        "proposer": "0x406e85eef7e872c79bccfea356d834811603ce0e",
+        "block": 1222,
+        "enterGas": [
+          48393,
+          48393,
+          48393,
+          48393,
+          65493
+        ],
+        "pickGas": 50976,
+        "pickLatencyMs": 2033,
+        "enterLatencyMs": [
+          2065,
+          2071,
+          2066,
+          2070,
+          2068
+        ]
+      },
+      {
+        "n": 5,
+        "winnerIndex": 2,
+        "predictedIndex": 2,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "winner": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "predictedWinner": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "mixHash": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "difficulty": "0x1",
+        "proposer": "0xeacf3f32ed8927dac7ccf80ecf24bc0d475fd684",
+        "block": 1224,
+        "enterGas": [
+          48393,
+          48393,
+          48393,
+          48393,
+          65493
+        ],
+        "pickGas": 50976,
+        "pickLatencyMs": 2023,
+        "enterLatencyMs": [
+          2059,
+          2059,
+          2063,
+          2061,
+          2064
+        ]
+      },
+      {
+        "n": 6,
+        "winnerIndex": 5,
+        "predictedIndex": 5,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "winner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "predictedWinner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "mixHash": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "difficulty": "0x1",
+        "proposer": "0x406e85eef7e872c79bccfea356d834811603ce0e",
+        "block": 1226,
+        "enterGas": [
+          48393,
+          48393,
+          48393,
+          48393,
+          48393,
+          65493
+        ],
+        "pickGas": 55255,
+        "pickLatencyMs": 2021,
+        "enterLatencyMs": [
+          2075,
+          2073,
+          2077,
+          2081,
+          2079,
+          2082
+        ]
+      },
+      {
+        "n": 6,
+        "winnerIndex": 5,
+        "predictedIndex": 5,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "winner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "predictedWinner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "mixHash": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "difficulty": "0x1",
+        "proposer": "0xeacf3f32ed8927dac7ccf80ecf24bc0d475fd684",
+        "block": 1228,
+        "enterGas": [
+          48393,
+          48393,
+          48393,
+          48393,
+          48393,
+          65493
+        ],
+        "pickGas": 53015,
+        "pickLatencyMs": 2021,
+        "enterLatencyMs": [
+          2086,
+          2088,
+          2092,
+          2095,
+          2091,
+          2094
+        ]
+      },
+      {
+        "n": 6,
+        "winnerIndex": 5,
+        "predictedIndex": 5,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "winner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "predictedWinner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "mixHash": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "difficulty": "0x1",
+        "proposer": "0x406e85eef7e872c79bccfea356d834811603ce0e",
+        "block": 1230,
+        "enterGas": [
+          48393,
+          48393,
+          48393,
+          48393,
+          48393,
+          65493
+        ],
+        "pickGas": 53015,
+        "pickLatencyMs": 2021,
+        "enterLatencyMs": [
+          1565,
+          1569,
+          1567,
+          1571,
+          1573,
+          1574
+        ]
+      },
+      {
+        "n": 6,
+        "winnerIndex": 5,
+        "predictedIndex": 5,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "winner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "predictedWinner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "mixHash": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "difficulty": "0x1",
+        "proposer": "0xeacf3f32ed8927dac7ccf80ecf24bc0d475fd684",
+        "block": 1232,
+        "enterGas": [
+          48393,
+          48393,
+          48393,
+          48393,
+          48393,
+          65493
+        ],
+        "pickGas": 53015,
+        "pickLatencyMs": 2020,
+        "enterLatencyMs": [
+          2095,
+          2096,
+          2097,
+          2099,
+          2100,
+          2102
+        ]
+      }
+    ]
+  },
+  "probe": {
+    "address": "0x124dDf9BdD2DdaD012ef1D5bBd77c00F05C610DA",
+    "samples": [
+      {
+        "block": 1181,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "coinbase": "0x2Fd70a66FEB0C98ac658D04B5A16609ca8DDc21A"
+      },
+      {
+        "block": 1182,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "coinbase": "0x406e85eeF7e872C79BCcFEa356d834811603cE0E"
+      },
+      {
+        "block": 1183,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "coinbase": "0x4F70ff4636F0C4B84D13c9C77CBA2211d448E18a"
+      },
+      {
+        "block": 1184,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "coinbase": "0xEACF3f32eD8927DAc7ccF80Ecf24bc0d475FD684"
+      },
+      {
+        "block": 1185,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "coinbase": "0x2Fd70a66FEB0C98ac658D04B5A16609ca8DDc21A"
+      },
+      {
+        "block": 1186,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "coinbase": "0x406e85eeF7e872C79BCcFEa356d834811603cE0E"
+      },
+      {
+        "block": 1187,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "coinbase": "0x4F70ff4636F0C4B84D13c9C77CBA2211d448E18a"
+      },
+      {
+        "block": 1188,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "coinbase": "0xEACF3f32eD8927DAc7ccF80Ecf24bc0d475FD684"
+      },
+      {
+        "block": 1189,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "coinbase": "0x2Fd70a66FEB0C98ac658D04B5A16609ca8DDc21A"
+      },
+      {
+        "block": 1190,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "coinbase": "0x406e85eeF7e872C79BCcFEa356d834811603cE0E"
+      },
+      {
+        "block": 1191,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "coinbase": "0x4F70ff4636F0C4B84D13c9C77CBA2211d448E18a"
+      },
+      {
+        "block": 1192,
+        "prevrandao": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+        "coinbase": "0xEACF3f32eD8927DAc7ccF80Ecf24bc0d475FD684"
+      }
+    ]
+  },
+  "permissioning": {
+    "outsider": "0x14dC79964da2C08b23698B3D3cc7Ca32193d9955",
+    "balanceEth": "10000.0",
+    "rejected": true,
+    "error": "Sender account not authorized to send transactions"
+  },
+  "commitReveal": {
+    "address": "0xa31F4c0eF2935Af25370D9AE275169CCd9793DA3",
+    "deployGas": 1092621,
+    "rounds": [
+      {
+        "n": 5,
+        "winner": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+        "winnerIndex": 3,
+        "seed": "0xd43b324eceaf75937f7b38423c5b6c957c37f0761963ed725e0b21ddd88b76bc",
+        "revealOrder": [
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "seedIndex": 1,
+        "prizeEth": "0.05",
+        "enterGas": [
+          77945,
+          77945,
+          77945,
+          77945,
+          95045
+        ],
+        "revealGas": [
+          110077,
+          110065,
+          110089,
+          110089,
+          144289
+        ],
+        "pickGas": 108144,
+        "withdrawGas": 28602,
+        "roundDurationMs": 19760
+      },
+      {
+        "n": 5,
+        "winner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "winnerIndex": 0,
+        "seed": "0x6753524727e08e7045d63d97d3dcda92ea3882f3eba53d2769678001c6d78e35",
+        "revealOrder": [
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "seedIndex": 4,
+        "prizeEth": "0.05",
+        "enterGas": [
+          77945,
+          77945,
+          77933,
+          77945,
+          95021
+        ],
+        "revealGas": [
+          92989,
+          92989,
+          92989,
+          110089,
+          127189
+        ],
+        "pickGas": 94464,
+        "withdrawGas": 28602,
+        "roundDurationMs": 18271
+      },
+      {
+        "n": 5,
+        "winner": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "winnerIndex": 2,
+        "seed": "0xebaab902e20533ded657823eadbe30f361b7bd31e40e998082298c118122309a",
+        "revealOrder": [
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "seedIndex": 2,
+        "prizeEth": "0.05",
+        "enterGas": [
+          77945,
+          77945,
+          77945,
+          77945,
+          95045
+        ],
+        "revealGas": [
+          110089,
+          92989,
+          92989,
+          92965,
+          127189
+        ],
+        "pickGas": 94464,
+        "withdrawGas": 28602,
+        "roundDurationMs": 17754
+      },
+      {
+        "n": 5,
+        "winner": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "winnerIndex": 1,
+        "seed": "0x95e552ac536e223c0b44138fcf083030c990a0f78a5884becced3f8657ff060b",
+        "revealOrder": [
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "seedIndex": 3,
+        "prizeEth": "0.05",
+        "enterGas": [
+          77945,
+          77945,
+          77945,
+          77945,
+          95045
+        ],
+        "revealGas": [
+          92989,
+          92989,
+          110089,
+          92989,
+          127189
+        ],
+        "pickGas": 94464,
+        "withdrawGas": 28602,
+        "roundDurationMs": 18251
+      },
+      {
+        "n": 5,
+        "winner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "winnerIndex": 0,
+        "seed": "0x28ae1611e30c2e456b1a4d5955638cb1acd6063e26b970dc71e1bc28e5a5f792",
+        "revealOrder": [
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "seedIndex": 4,
+        "prizeEth": "0.05",
+        "enterGas": [
+          77945,
+          77945,
+          77945,
+          77945,
+          95045
+        ],
+        "revealGas": [
+          92989,
+          110089,
+          92989,
+          92989,
+          127189
+        ],
+        "pickGas": 94464,
+        "withdrawGas": 28602,
+        "roundDurationMs": 17749
+      },
+      {
+        "n": 5,
+        "winner": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+        "winnerIndex": 3,
+        "seed": "0x0a182d8aabbbe5fa0aa4aa5d0bacdd1f38d104fbf2414c18ccb5f1d13c0cec37",
+        "revealOrder": [
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "seedIndex": 1,
+        "prizeEth": "0.05",
+        "enterGas": [
+          77933,
+          77945,
+          77945,
+          77945,
+          95045
+        ],
+        "revealGas": [
+          110089,
+          92989,
+          92989,
+          92989,
+          127189
+        ],
+        "pickGas": 94464,
+        "withdrawGas": 28602,
+        "roundDurationMs": 18223
+      },
+      {
+        "n": 5,
+        "winner": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+        "winnerIndex": 4,
+        "seed": "0x2bfc2ec9a6c947bf914f4a916a215ca6f34d05d9decd70cbece5d107edc6d4c0",
+        "revealOrder": [
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "seedIndex": 0,
+        "prizeEth": "0.05",
+        "enterGas": [
+          77945,
+          77933,
+          77945,
+          77945,
+          95045
+        ],
+        "revealGas": [
+          92989,
+          92989,
+          92989,
+          110089,
+          127189
+        ],
+        "pickGas": 94464,
+        "withdrawGas": 28602,
+        "roundDurationMs": 17727
+      },
+      {
+        "n": 5,
+        "winner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "winnerIndex": 0,
+        "seed": "0xef8b250e431a87da6e04d412ee84ea61bd7f9bf70a44359a02b27a1fa24ae76a",
+        "revealOrder": [
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "seedIndex": 4,
+        "prizeEth": "0.05",
+        "enterGas": [
+          77933,
+          77945,
+          77945,
+          77945,
+          95045
+        ],
+        "revealGas": [
+          92989,
+          92989,
+          92989,
+          92989,
+          144289
+        ],
+        "pickGas": 94464,
+        "withdrawGas": 28602,
+        "roundDurationMs": 18238
+      }
+    ]
+  },
+  "zk": {
+    "verifier": "0x1c39BA375faB6a9f6E0c01B9F49d488e101C2011",
+    "address": "0xb04CB6c52E73CF3e2753776030CE85a36549c9C2",
+    "verifierDeployGas": 411186,
+    "deployGas": 1127279,
+    "rounds": [
+      {
+        "n": 5,
+        "winner": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+        "winnerIndex": 0,
+        "entropy": "228117087908757599566199393438365746400797419926755495332632628561118927529",
+        "commitment": "11544047556178718572368664186837722642141143612565688775700485330083826458598",
+        "startGas": 162103,
+        "enterGas": [
+          62207,
+          62207,
+          62207,
+          62207,
+          96407
+        ],
+        "drawGas": 324102,
+        "withdrawGas": 28579,
+        "proveMs": 1553,
+        "drawLatencyMs": 9125,
+        "forgedRejected": true,
+        "forgedError": "Execution reverted (Invalid proof)",
+        "roundDurationMs": 26919
+      },
+      {
+        "n": 5,
+        "winner": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "winnerIndex": 4,
+        "entropy": "250176604587899867043304090479028120992529230746498442180440741146237560316",
+        "commitment": "6689722843983663779890008876993696788615891241327146804566890133272683084097",
+        "startGas": 99639,
+        "enterGas": [
+          62207,
+          62207,
+          62207,
+          62207,
+          96407
+        ],
+        "drawGas": 289938,
+        "withdrawGas": 28579,
+        "proveMs": 159,
+        "drawLatencyMs": 8031,
+        "forgedRejected": true,
+        "forgedError": "Execution reverted (Invalid proof)",
+        "roundDurationMs": 24002
+      },
+      {
+        "n": 5,
+        "winner": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+        "winnerIndex": 0,
+        "entropy": "267235036269176069108969934515539699371924627195313867477236305079239484356",
+        "commitment": "702299011826116234514805144099720120277252982780406513340153827401478465089",
+        "startGas": 99639,
+        "enterGas": [
+          62207,
+          62207,
+          62207,
+          62207,
+          96407
+        ],
+        "drawGas": 289914,
+        "withdrawGas": 28579,
+        "proveMs": 204,
+        "drawLatencyMs": 7959,
+        "forgedRejected": true,
+        "forgedError": "Execution reverted (Invalid proof)",
+        "roundDurationMs": 24054
+      },
+      {
+        "n": 5,
+        "winner": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+        "winnerIndex": 1,
+        "entropy": "310696617739720235108722005773402809825415779123142778288012972262932685703",
+        "commitment": "18001016244596653491539528607561168934275913006280309815937373284398453708916",
+        "startGas": 99639,
+        "enterGas": [
+          62207,
+          62207,
+          62207,
+          62207,
+          96407
+        ],
+        "drawGas": 289914,
+        "withdrawGas": 28579,
+        "proveMs": 196,
+        "drawLatencyMs": 6832,
+        "forgedRejected": true,
+        "forgedError": "Execution reverted (Invalid proof)",
+        "roundDurationMs": 24925
+      },
+      {
+        "n": 5,
+        "winner": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "winnerIndex": 4,
+        "entropy": "383378616281181997671541457672944956486635849040968505654280447127342591134",
+        "commitment": "14990616046801851556471838174584872778817992463944265729487608705096935405638",
+        "startGas": 99639,
+        "enterGas": [
+          62207,
+          62207,
+          62207,
+          62207,
+          96407
+        ],
+        "drawGas": 289926,
+        "withdrawGas": 28579,
+        "proveMs": 166,
+        "drawLatencyMs": 7053,
+        "forgedRejected": true,
+        "forgedError": "Execution reverted (Invalid proof)",
+        "roundDurationMs": 24099
+      },
+      {
+        "n": 5,
+        "winner": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+        "winnerIndex": 1,
+        "entropy": "139179295895372617990527161229490865405517116167122541494070346003302953771",
+        "commitment": "1995602627069331958744539044478516580269699478434438051441077309303550868411",
+        "startGas": 99639,
+        "enterGas": [
+          62207,
+          62207,
+          62207,
+          62207,
+          96407
+        ],
+        "drawGas": 289914,
+        "withdrawGas": 28579,
+        "proveMs": 175,
+        "drawLatencyMs": 8541,
+        "forgedRejected": true,
+        "forgedError": "Execution reverted (Invalid proof)",
+        "roundDurationMs": 24681
+      },
+      {
+        "n": 5,
+        "winner": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "winnerIndex": 3,
+        "entropy": "210950094722635921979606737609369646180442539948646939779607565876770657005",
+        "commitment": "20022638239317480413617635917166125540255434213941807143940890084342466672825",
+        "startGas": 99639,
+        "enterGas": [
+          62207,
+          62207,
+          62207,
+          62207,
+          96407
+        ],
+        "drawGas": 289938,
+        "withdrawGas": 28579,
+        "proveMs": 194,
+        "drawLatencyMs": 8482,
+        "forgedRejected": true,
+        "forgedError": "Execution reverted (Invalid proof)",
+        "roundDurationMs": 25984
+      },
+      {
+        "n": 5,
+        "winner": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+        "winnerIndex": 1,
+        "entropy": "420426973034962424931372549898758659447032871551513409715081662094759959329",
+        "commitment": "19301629592145904664223505453995584881887640419491682874188108940849589368203",
+        "startGas": 99639,
+        "enterGas": [
+          62207,
+          62207,
+          62207,
+          62207,
+          96407
+        ],
+        "drawGas": 289926,
+        "withdrawGas": 28579,
+        "proveMs": 222,
+        "drawLatencyMs": 7048,
+        "forgedRejected": true,
+        "forgedError": "Execution reverted (Invalid proof)",
+        "roundDurationMs": 25374
+      }
+    ]
+  }
+}

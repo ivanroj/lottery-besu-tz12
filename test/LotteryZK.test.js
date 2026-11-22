@@ -7,6 +7,7 @@ const TICKET = ethers.parseEther("0.01");
 const BOND = ethers.parseEther("0.1");
 const ENTRY_BLOCKS = 15;
 const DRAW_BLOCKS = 15;
+const MAX_PLAYERS = 8;
 
 describe("LotteryZK (доказательство честности через zk-SNARK)", function () {
   this.timeout(180000);
@@ -18,19 +19,31 @@ describe("LotteryZK (доказательство честности через 
     if (globalThis.curve_bn128) await globalThis.curve_bn128.terminate();
   });
 
-  const closeEntries = async () => mine(Number((await lottery.entryDeadline()) - BigInt(await ethers.provider.getBlockNumber())) + 1);
+  const closeEntries = async () => mine(Number((await lottery.entryDeadline()) - BigInt(await ethers.provider.getBlockNumber())) + 2);
 
   beforeEach(async function () {
     signers = await ethers.getSigners();
     operator = signers[0];
     verifier = await (await ethers.getContractFactory("Groth16Verifier")).deploy();
-    lottery = await (await ethers.getContractFactory("LotteryZK")).deploy(verifier.target, TICKET, ENTRY_BLOCKS, DRAW_BLOCKS);
+    lottery = await (await ethers.getContractFactory("LotteryZK")).deploy(verifier.target, TICKET, ENTRY_BLOCKS, DRAW_BLOCKS, MAX_PLAYERS, BOND);
     await lottery.startRound(await makeCommitment(seed), { value: BOND });
   });
 
   it("только организатор открывает раунд; повторно открыть активный раунд нельзя", async function () {
     await expect(lottery.connect(signers[1]).startRound(1)).to.be.revertedWith("Only operator");
     await expect(lottery.startRound(1)).to.be.revertedWith("Round is active");
+  });
+
+  it("залог организатора не может быть меньше minBond", async function () {
+    await mine(ENTRY_BLOCKS + 1);
+    await lottery.cancel(); // участников нет — залог возвращается организатору
+    await expect(lottery.startRound(1, { value: BOND - 1n })).to.be.revertedWith("Bond too small");
+    await expect(lottery.startRound(1, { value: BOND })).to.emit(lottery, "RoundStarted");
+  });
+
+  it("число участников раунда ограничено maxPlayers", async function () {
+    for (let i = 1; i <= MAX_PLAYERS; i++) await lottery.connect(signers[i]).enter({ value: TICKET });
+    await expect(lottery.connect(signers[MAX_PLAYERS + 1]).enter({ value: TICKET })).to.be.revertedWith("Round is full");
   });
 
   it("честный розыгрыш: доказательство принимается, приз получает вычисленный победитель", async function () {
@@ -84,8 +97,26 @@ describe("LotteryZK (доказательство честности через 
 
   it("розыгрыш нельзя провести, пока открыта продажа билетов", async function () {
     await lottery.connect(signers[1]).enter({ value: TICKET });
-    const p = await proveDraw(seed, await lottery.entropy(), 1);
+    // Энтропия раунда ещё не определена: якорный блок не создан.
+    await expect(lottery.entropy()).to.be.revertedWith("Anchor block unavailable");
+    const p = await proveDraw(seed, 1n, 1);
     await expect(lottery.draw(p.winnerIndex, p.pA, p.pB, p.pC)).to.be.revertedWith("Entries are still open");
+  });
+
+  it("энтропия раунда зависит от хеша якорного блока, неизвестного до закрытия продаж", async function () {
+    for (let i = 1; i <= 3; i++) await lottery.connect(signers[i]).enter({ value: TICKET });
+    await closeEntries();
+    const anchor = await ethers.provider.getBlock(Number(await lottery.anchorBlock()));
+    const expected = BigInt(ethers.solidityPackedKeccak256(["bytes32", "bytes32"], [await lottery.entropyAcc(), anchor.hash])) >> 8n;
+    expect(await lottery.entropy()).to.equal(expected);
+  });
+
+  it("после срока розыгрыша доказательство уже не принимается", async function () {
+    for (let i = 1; i <= 3; i++) await lottery.connect(signers[i]).enter({ value: TICKET });
+    await closeEntries();
+    const p = await proveDraw(seed, await lottery.entropy(), 3);
+    await mine(DRAW_BLOCKS);
+    await expect(lottery.draw(p.winnerIndex, p.pA, p.pB, p.pC)).to.be.revertedWith("Draw deadline passed");
   });
 
   it("если организатор не провёл розыгрыш в срок, его залог делится между участниками", async function () {

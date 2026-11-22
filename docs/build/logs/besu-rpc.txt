@@ -1,0 +1,12 @@
+$ curl -s -X POST --data '{"jsonrpc":"2.0","method":"web3_clientVersion","params":[],"id":1}' http://127.0.0.1:8555
+{"jsonrpc":"2.0","id":1,"result":"besu/v26.11.1/windows-x86_64/openjdk-java-25"}
+$ curl -s -X POST --data '{"jsonrpc":"2.0","method":"eth_chainId","params":[],"id":1}' http://127.0.0.1:8555
+{"jsonrpc":"2.0","id":1,"result":"0x539"}
+$ curl -s -X POST --data '{"jsonrpc":"2.0","method":"net_peerCount","params":[],"id":1}' http://127.0.0.1:8555
+{"jsonrpc":"2.0","id":1,"result":"0x3"}
+$ curl -s -X POST --data '{"jsonrpc":"2.0","method":"qbft_getValidatorsByBlockNumber","params":["latest"],"id":1}' http://127.0.0.1:8555
+{"jsonrpc":"2.0","id":1,"result":["0x2fd70a66feb0c98ac658d04b5a16609ca8ddc21a","0x406e85eef7e872c79bccfea356d834811603ce0e","0x4f70ff4636f0c4b84d13c9c77cba2211d448e18a","0xeacf3f32ed8927dac7ccf80ecf24bc0d475fd684"]}
+$ curl -s -X POST --data '{"jsonrpc":"2.0","method":"eth_blockNumber","params":[],"id":1}' http://127.0.0.1:8555
+{"jsonrpc":"2.0","id":1,"result":"0x686"}
+$ curl -s -X POST --data '{"jsonrpc":"2.0","method":"perm_getAccountsAllowlist","params":[],"id":1}' http://127.0.0.1:8555
+{"jsonrpc":"2.0","id":1,"result":["0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266","0x70997970c51812dc3a010c7d01b50e0d17dc79c8","0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc","0x90f79bf6eb2c4f870365e785982e1f101e93b906","0x15d34aaf54267db7d7c367839aaf71a00a2c6a65","0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc"]}

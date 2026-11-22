@@ -1,0 +1,216 @@
+Warning: CHC: Assertion violation might happen here.
+  --> formal/RandomnessSpec.sol:23:9:
+   |
+23 |         assert(indexInBlockA == indexInBlockB);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning: CHC: Assertion violation might happen here.
+  --> formal/RandomnessSpec.sol:53:9:
+   |
+53 |         assert(w == low % n);
+   |         ^^^^^^^^^^^^^^^^^^^^
+
+Warning: CHC: Assertion violation might happen here.
+  --> formal/RandomnessSpec.sol:54:9:
+   |
+54 |         assert(q == low / n);
+   |         ^^^^^^^^^^^^^^^^^^^^
+
+Warning: CHC: Assertion violation happens here.
+  --> formal/RandomnessSpec.sol:64:9:
+   |
+64 |         assert(prevrandao % n != target);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Info: CHC: Division by zero check is safe!
+  --> formal/RandomnessSpec.sol:14:16:
+   |
+14 |         assert(randomness % n < n);
+   |                ^^^^^^^^^^^^^^
+
+Info: CHC: Assertion violation check is safe!
+  --> formal/RandomnessSpec.sol:14:9:
+   |
+14 |         assert(randomness % n < n);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Info: CHC: Division by zero check is safe!
+  --> formal/RandomnessSpec.sol:21:33:
+   |
+21 |         uint256 indexInBlockA = QBFT_MIX_HASH % n;
+   |                                 ^^^^^^^^^^^^^^^^^
+
+Info: CHC: Division by zero check is safe!
+  --> formal/RandomnessSpec.sol:22:33:
+   |
+22 |         uint256 indexInBlockB = QBFT_MIX_HASH % n;
+   |                                 ^^^^^^^^^^^^^^^^^
+
+Info: CHC: Underflow (resulting value less than 0) check is safe!
+  --> formal/RandomnessSpec.sol:31:30:
+   |
+31 |         uint256 forfeited = (total - n) * deposit;
+   |                              ^^^^^^^^^
+
+Info: CHC: Overflow (resulting value larger than 2**256 - 1) check is safe!
+  --> formal/RandomnessSpec.sol:31:29:
+   |
+31 |         uint256 forfeited = (total - n) * deposit;
+   |                             ^^^^^^^^^^^^^^^^^^^^^
+
+Info: CHC: Division by zero check is safe!
+  --> formal/RandomnessSpec.sol:32:25:
+   |
+32 |         uint256 share = forfeited / n;
+   |                         ^^^^^^^^^^^^^
+
+Info: CHC: Overflow (resulting value larger than 2**256 - 1) check is safe!
+  --> formal/RandomnessSpec.sol:33:25:
+   |
+33 |         uint256 prize = total * ticket + (forfeited - share * n);
+   |                         ^^^^^^^^^^^^^^
+
+Info: CHC: Overflow (resulting value larger than 2**256 - 1) check is safe!
+  --> formal/RandomnessSpec.sol:33:55:
+   |
+33 |         uint256 prize = total * ticket + (forfeited - share * n);
+   |                                                       ^^^^^^^^^
+
+Info: CHC: Underflow (resulting value less than 0) check is safe!
+  --> formal/RandomnessSpec.sol:33:43:
+   |
+33 |         uint256 prize = total * ticket + (forfeited - share * n);
+   |                                           ^^^^^^^^^^^^^^^^^^^^^
+
+Info: CHC: Overflow (resulting value larger than 2**256 - 1) check is safe!
+  --> formal/RandomnessSpec.sol:33:25:
+   |
+33 |         uint256 prize = total * ticket + (forfeited - share * n);
+   |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Info: CHC: Overflow (resulting value larger than 2**256 - 1) check is safe!
+  --> formal/RandomnessSpec.sol:34:16:
+   |
+34 |         assert(share * n + prize + n * deposit == total * (ticket + deposit));
+   |                ^^^^^^^^^
+
+Info: CHC: Overflow (resulting value larger than 2**256 - 1) check is safe!
+  --> formal/RandomnessSpec.sol:34:16:
+   |
+34 |         assert(share * n + prize + n * deposit == total * (ticket + deposit));
+   |                ^^^^^^^^^^^^^^^^^
+
+Info: CHC: Overflow (resulting value larger than 2**256 - 1) check is safe!
+  --> formal/RandomnessSpec.sol:34:36:
+   |
+34 |         assert(share * n + prize + n * deposit == total * (ticket + deposit));
+   |                                    ^^^^^^^^^^^
+
+Info: CHC: Overflow (resulting value larger than 2**256 - 1) check is safe!
+  --> formal/RandomnessSpec.sol:34:16:
+   |
+34 |         assert(share * n + prize + n * deposit == total * (ticket + deposit));
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Info: CHC: Overflow (resulting value larger than 2**256 - 1) check is safe!
+  --> formal/RandomnessSpec.sol:34:60:
+   |
+34 |         assert(share * n + prize + n * deposit == total * (ticket + deposit));
+   |                                                            ^^^^^^^^^^^^^^^^
+
+Info: CHC: Overflow (resulting value larger than 2**256 - 1) check is safe!
+  --> formal/RandomnessSpec.sol:34:51:
+   |
+34 |         assert(share * n + prize + n * deposit == total * (ticket + deposit));
+   |                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Info: CHC: Assertion violation check is safe!
+  --> formal/RandomnessSpec.sol:34:9:
+   |
+34 |         assert(share * n + prize + n * deposit == total * (ticket + deposit));
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Info: CHC: Division by zero check is safe!
+  --> formal/RandomnessSpec.sol:42:25:
+   |
+42 |         uint256 share = bond / n;
+   |                         ^^^^^^^^
+
+Info: CHC: Overflow (resulting value larger than 2**256 - 1) check is safe!
+  --> formal/RandomnessSpec.sol:43:34:
+   |
+43 |         uint256 toPlayers = n * (ticket + share);
+   |                                  ^^^^^^^^^^^^^^
+
+Info: CHC: Overflow (resulting value larger than 2**256 - 1) check is safe!
+  --> formal/RandomnessSpec.sol:43:29:
+   |
+43 |         uint256 toPlayers = n * (ticket + share);
+   |                             ^^^^^^^^^^^^^^^^^^^^
+
+Info: CHC: Overflow (resulting value larger than 2**256 - 1) check is safe!
+  --> formal/RandomnessSpec.sol:44:37:
+   |
+44 |         uint256 toOperator = bond - share * n;
+   |                                     ^^^^^^^^^
+
+Info: CHC: Underflow (resulting value less than 0) check is safe!
+  --> formal/RandomnessSpec.sol:44:30:
+   |
+44 |         uint256 toOperator = bond - share * n;
+   |                              ^^^^^^^^^^^^^^^^
+
+Info: CHC: Overflow (resulting value larger than 2**256 - 1) check is safe!
+  --> formal/RandomnessSpec.sol:45:16:
+   |
+45 |         assert(toPlayers + toOperator == n * ticket + bond);
+   |                ^^^^^^^^^^^^^^^^^^^^^^
+
+Info: CHC: Overflow (resulting value larger than 2**256 - 1) check is safe!
+  --> formal/RandomnessSpec.sol:45:42:
+   |
+45 |         assert(toPlayers + toOperator == n * ticket + bond);
+   |                                          ^^^^^^^^^^
+
+Info: CHC: Overflow (resulting value larger than 2**256 - 1) check is safe!
+  --> formal/RandomnessSpec.sol:45:42:
+   |
+45 |         assert(toPlayers + toOperator == n * ticket + bond);
+   |                                          ^^^^^^^^^^^^^^^^^
+
+Info: CHC: Assertion violation check is safe!
+  --> formal/RandomnessSpec.sol:45:9:
+   |
+45 |         assert(toPlayers + toOperator == n * ticket + bond);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Info: CHC: Overflow (resulting value larger than 2**256 - 1) check is safe!
+  --> formal/RandomnessSpec.sol:52:17:
+   |
+52 |         require(uint256(q) * n + w == low);
+   |                 ^^^^^^^^^^^^^^
+
+Info: CHC: Overflow (resulting value larger than 2**256 - 1) check is safe!
+  --> formal/RandomnessSpec.sol:52:17:
+   |
+52 |         require(uint256(q) * n + w == low);
+   |                 ^^^^^^^^^^^^^^^^^^
+
+Info: CHC: Division by zero check is safe!
+  --> formal/RandomnessSpec.sol:53:21:
+   |
+53 |         assert(w == low % n);
+   |                     ^^^^^^^
+
+Info: CHC: Division by zero check is safe!
+  --> formal/RandomnessSpec.sol:54:21:
+   |
+54 |         assert(q == low / n);
+   |                     ^^^^^^^
+
+Info: CHC: Division by zero check is safe!
+  --> formal/RandomnessSpec.sol:64:16:
+   |
+64 |         assert(prevrandao % n != target);
+   |                ^^^^^^^^^^^^^^
+

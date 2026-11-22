@@ -1,0 +1,48 @@
+Сеть: besu/v26.11.1/windows-x86_64/openjdk-java-25 | валидаторов: 4 | пиров: 3
+Уникальные mixHash последних блоков: [
+  '0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365'
+]
+Lottery: 0xc3023a2c9f7B92d1dd19F488AF6Ee107a78Df9DB
+block.prevrandao в 12 блоках подряд: [
+  '0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365'
+]
+  n=2 раунд 1: победитель players[1], прогноз prevrandao mod n = 1
+  n=2 раунд 2: победитель players[1], прогноз prevrandao mod n = 1
+  n=2 раунд 3: победитель players[1], прогноз prevrandao mod n = 1
+  n=2 раунд 4: победитель players[1], прогноз prevrandao mod n = 1
+  n=3 раунд 1: победитель players[2], прогноз prevrandao mod n = 2
+  n=3 раунд 2: победитель players[2], прогноз prevrandao mod n = 2
+  n=3 раунд 3: победитель players[2], прогноз prevrandao mod n = 2
+  n=3 раунд 4: победитель players[2], прогноз prevrandao mod n = 2
+  n=4 раунд 1: победитель players[1], прогноз prevrandao mod n = 1
+  n=4 раунд 2: победитель players[1], прогноз prevrandao mod n = 1
+  n=4 раунд 3: победитель players[1], прогноз prevrandao mod n = 1
+  n=4 раунд 4: победитель players[1], прогноз prevrandao mod n = 1
+  n=5 раунд 1: победитель players[2], прогноз prevrandao mod n = 2
+  n=5 раунд 2: победитель players[2], прогноз prevrandao mod n = 2
+  n=5 раунд 3: победитель players[2], прогноз prevrandao mod n = 2
+  n=5 раунд 4: победитель players[2], прогноз prevrandao mod n = 2
+  n=6 раунд 1: победитель players[5], прогноз prevrandao mod n = 5
+  n=6 раунд 2: победитель players[5], прогноз prevrandao mod n = 5
+  n=6 раунд 3: победитель players[5], прогноз prevrandao mod n = 5
+  n=6 раунд 4: победитель players[5], прогноз prevrandao mod n = 5
+Аккаунт вне allowlist: {"outsider":"0x14dC79964da2C08b23698B3D3cc7Ca32193d9955","balanceEth":"10000.0","rejected":true,"error":"Sender account not authorized to send transactions"}
+LotteryCommitReveal: 0xa31F4c0eF2935Af25370D9AE275169CCd9793DA3
+  раунд 1: победитель 0x90F79bf6EB2c4f870365E785982E1f101E93b906, seed 0xd43b324eceaf7593…
+  раунд 2: победитель 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266, seed 0x6753524727e08e70…
+  раунд 3: победитель 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC, seed 0xebaab902e20533de…
+  раунд 4: победитель 0x70997970C51812dc3A010C7d01b50e0d17dc79C8, seed 0x95e552ac536e223c…
+  раунд 5: победитель 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266, seed 0x28ae1611e30c2e45…
+  раунд 6: победитель 0x90F79bf6EB2c4f870365E785982E1f101E93b906, seed 0x0a182d8aabbbe5fa…
+  раунд 7: победитель 0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65, seed 0x2bfc2ec9a6c947bf…
+  раунд 8: победитель 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266, seed 0xef8b250e431a87da…
+Groth16Verifier: 0x1c39BA375faB6a9f6E0c01B9F49d488e101C2011 | LotteryZK: 0xb04CB6c52E73CF3e2753776030CE85a36549c9C2
+  раунд 1: победитель #0 0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc, proof 1553 мс, draw 324102 газа, подделка отклонена: true (Execution reverted (Invalid proof))
+  раунд 2: победитель #4 0x70997970C51812dc3A010C7d01b50e0d17dc79C8, proof 159 мс, draw 289938 газа, подделка отклонена: true (Execution reverted (Invalid proof))
+  раунд 3: победитель #0 0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc, proof 204 мс, draw 289914 газа, подделка отклонена: true (Execution reverted (Invalid proof))
+  раунд 4: победитель #1 0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65, proof 196 мс, draw 289914 газа, подделка отклонена: true (Execution reverted (Invalid proof))
+  раунд 5: победитель #4 0x70997970C51812dc3A010C7d01b50e0d17dc79C8, proof 166 мс, draw 289926 газа, подделка отклонена: true (Execution reverted (Invalid proof))
+  раунд 6: победитель #1 0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65, proof 175 мс, draw 289914 газа, подделка отклонена: true (Execution reverted (Invalid proof))
+  раунд 7: победитель #3 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC, proof 194 мс, draw 289938 газа, подделка отклонена: true (Execution reverted (Invalid proof))
+  раунд 8: победитель #1 0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65, proof 222 мс, draw 289926 газа, подделка отклонена: true (Execution reverted (Invalid proof))
+Результаты сохранены в experiments\results\besu.json

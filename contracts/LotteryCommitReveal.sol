@@ -6,6 +6,9 @@ pragma solidity ^0.8.0;
 ///         секреты самих участников, а не block.prevrandao.
 /// @dev Фазы раунда: Commit -> Reveal -> Finished.
 ///      Участник, не раскрывший секрет, теряет залог и выбывает из розыгрыша.
+///      Изъятые залоги делятся поровну между раскрывшимися участниками и НЕ попадают
+///      в призовой фонд: иначе коалиция, удержавшая секрет ради победы, вернула бы
+///      свой залог вместе с призом и штраф ничего бы не стоил.
 contract LotteryCommitReveal {
     enum Phase {
         Commit,
@@ -17,6 +20,7 @@ contract LotteryCommitReveal {
     uint256 public immutable deposit;
     uint256 public immutable commitBlocks;
     uint256 public immutable revealBlocks;
+    uint256 public immutable maxPlayers;
 
     uint256 public round;
     uint256 public commitDeadline;
@@ -37,9 +41,20 @@ contract LotteryCommitReveal {
     event WinnerPicked(uint256 indexed round, address indexed winner, uint256 prize, bytes32 seed);
     event RoundCancelled(uint256 indexed round);
 
-    constructor(uint256 _ticketPrice, uint256 _deposit, uint256 _commitBlocks, uint256 _revealBlocks) {
+    constructor(
+        uint256 _ticketPrice,
+        uint256 _deposit,
+        uint256 _commitBlocks,
+        uint256 _revealBlocks,
+        uint256 _maxPlayers
+    ) {
         require(_ticketPrice > 0, "Ticket price is zero");
         require(_commitBlocks > 0 && _revealBlocks > 0, "Empty phase");
+        require(_maxPlayers >= 2 && _maxPlayers <= 1000, "Bad players limit");
+        // Границы исключают переполнения, найденные SMTChecker (ticketPrice + deposit, сроки фаз).
+        require(_ticketPrice <= 1e30 && _deposit <= 1e30, "Amount too large");
+        require(_commitBlocks <= 1e9 && _revealBlocks <= 1e9, "Phase too long");
+        maxPlayers = _maxPlayers;
         ticketPrice = _ticketPrice;
         deposit = _deposit;
         commitBlocks = _commitBlocks;
@@ -64,6 +79,7 @@ contract LotteryCommitReveal {
         require(msg.value == ticketPrice + deposit, "Wrong payment");
         require(commitment != bytes32(0), "Empty commitment");
         require(commitments[round][msg.sender] == bytes32(0), "Already entered");
+        require(players.length < maxPlayers, "Round is full");
         commitments[round][msg.sender] = commitment;
         players.push(msg.sender);
         emit Committed(round, msg.sender, commitment);
@@ -97,10 +113,18 @@ contract LotteryCommitReveal {
             winner = address(0);
             emit RoundCancelled(finishedRound);
         } else {
-            // Приз: все билеты + залоги нераскрывшихся участников.
-            uint256 prize = total * ticketPrice + (total - n) * deposit;
+            // Приз — все билеты. Залоги нераскрывшихся делятся между раскрывшимися.
+            uint256 prize = total * ticketPrice;
+            uint256 forfeited = (total - n) * deposit;
             uint256 index = uint256(seed) % n;
             winner = revealed[index];
+            if (forfeited > 0) {
+                uint256 share = forfeited / n;
+                for (uint256 i = 0; i < n; i++) {
+                    pendingWithdrawals[revealed[i]] += share;
+                }
+                prize += forfeited - share * n; // неделимый остаток
+            }
             pendingWithdrawals[winner] += prize;
             emit WinnerPicked(finishedRound, winner, prize, seed);
         }

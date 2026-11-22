@@ -1,0 +1,57 @@
+{
+  "n": 6,
+  "k": 3,
+  "ticketEth": "0.01",
+  "runs": [
+    {
+      "depositInTickets": 2,
+      "attack": false,
+      "rounds": 600,
+      "coalitionWins": 286,
+      "withheld": 0,
+      "winShare": 0.4766666666666667,
+      "profitInTickets": -84,
+      "profitPerRoundInTickets": -0.14
+    },
+    {
+      "depositInTickets": 0.5,
+      "attack": true,
+      "rounds": 600,
+      "coalitionWins": 423,
+      "withheld": 125,
+      "winShare": 0.705,
+      "profitInTickets": 700.5,
+      "profitPerRoundInTickets": 1.1675
+    },
+    {
+      "depositInTickets": 2,
+      "attack": true,
+      "rounds": 600,
+      "coalitionWins": 422,
+      "withheld": 120,
+      "winShare": 0.7033333333333334,
+      "profitInTickets": 588,
+      "profitPerRoundInTickets": 0.98
+    },
+    {
+      "depositInTickets": 6,
+      "attack": true,
+      "rounds": 600,
+      "coalitionWins": 428,
+      "withheld": 134,
+      "winShare": 0.7133333333333334,
+      "profitInTickets": 285.6,
+      "profitPerRoundInTickets": 0.47600000000000003
+    },
+    {
+      "depositInTickets": 12,
+      "attack": true,
+      "rounds": 600,
+      "coalitionWins": 324,
+      "withheld": 0,
+      "winShare": 0.54,
+      "profitInTickets": 144,
+      "profitPerRoundInTickets": 0.24
+    }
+  ]
+}

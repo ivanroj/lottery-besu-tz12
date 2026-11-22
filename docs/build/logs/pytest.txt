@@ -1,0 +1,17 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.12, pytest-9.2.0, pluggy-1.7.0 -- C:\Program Files\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Administrator\repos\lottery-besu-tz12
+collecting ... collected 9 items
+
+analysis/test_nist.py::test_monobit PASSED                               [ 11%]
+analysis/test_nist.py::test_block_frequency PASSED                       [ 22%]
+analysis/test_nist.py::test_runs PASSED                                  [ 33%]
+analysis/test_nist.py::test_longest_run PASSED                           [ 44%]
+analysis/test_nist.py::test_serial PASSED                                [ 55%]
+analysis/test_nist.py::test_approximate_entropy PASSED                   [ 66%]
+analysis/test_nist.py::test_cumulative_sums PASSED                       [ 77%]
+analysis/test_nist.py::test_constant_sequence_is_rejected PASSED         [ 88%]
+analysis/test_nist.py::test_os_urandom_passes PASSED                     [100%]
+
+============================== 9 passed in 0.77s ==============================

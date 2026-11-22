@@ -1,0 +1,7 @@
+A. prevrandao (Hardhat): 4096 значений
+B. Lottery: 1500 раундов
+C1. Commit-reveal (все секреты случайны): 800 раундов
+C2. Commit-reveal (один честный участник): 800 раундов
+D1. Poseidon вне сети: 8192 значений
+D2. zk-лотерея: 200 раундов; среднее время доказательства 185 мс
+Результаты сохранены в experiments\results\randomness.json
