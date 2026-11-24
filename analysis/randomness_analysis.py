@@ -4,7 +4,8 @@
        experiments/results/besu.json       (scripts/besu-experiment.js).
 Выход: experiments/results/randomness-stats.json и графики в docs/figures/.
 
-Запуск: python analysis/randomness_analysis.py
+Запуск: python analysis/randomness_analysis.py            (расчёт и графики)
+        python analysis/randomness_analysis.py --plots-only (только графики по сохранённому JSON)
 """
 import bz2
 import json
@@ -12,6 +13,7 @@ import lzma
 import math
 import textwrap
 import os
+import sys
 import zlib
 from collections import Counter
 
@@ -20,7 +22,7 @@ import numpy as np
 from scipy.stats import chi2, chisquare, kstest
 
 from nist import ALPHA, run_battery
-from style import BLUE, GREEN, GREY, ORANGE, PURPLE, RED, RESULTS, save
+from style import BLUE, GREEN, GREY, ORANGE, PURPLE, RED, RESULTS, W, save
 
 rnd = json.loads((RESULTS / "randomness.json").read_text(encoding="utf-8"))
 besu = json.loads((RESULTS / "besu.json").read_text(encoding="utf-8"))
@@ -171,43 +173,57 @@ stats["moduloBias"] = {"maxTv256": max(b["tv256"] for b in bias), "maxTv128": ma
 print("4. Максимальное смещение mod n (n ≤ 1000): 256 бит — %.3e, 128 бит — %.3e, 32 бита — %.3e, 16 бит — %.3e"
       % tuple(stats["moduloBias"][k] for k in ("maxTv256", "maxTv128", "maxTv32", "maxTv16")))
 
-(RESULTS / "randomness-stats.json").write_text(json.dumps(stats, ensure_ascii=False, indent=1), encoding="utf-8")
+STATS_FILE = RESULTS / "randomness-stats.json"
+if "--plots-only" in sys.argv:
+    stats = json.loads(STATS_FILE.read_text(encoding="utf-8"))
+    print("Режим --plots-only: статистика взята из", STATS_FILE.name)
+else:
+    STATS_FILE.write_text(json.dumps(stats, ensure_ascii=False, indent=1), encoding="utf-8")
 
 # ---------- 5. Графики ----------
 print("5. Графики")
 names = list(sources)
 tests = list(next(iter(stats["sources"].values()))["nist"])
-wrap = lambda n: textwrap.fill(n, 14, break_long_words=False, break_on_hyphens=False)
+wrap = lambda n: textwrap.fill(n.replace("Poseidon(", "Poseidon ("), 10, break_long_words=False, break_on_hyphens=True)
 
 # 5.1 Тепловая карта P-значений
 P = np.array([[stats["sources"][s]["nist"][t] for s in names] for t in tests])
-fig, ax = plt.subplots(figsize=(11, 5.2))
+fig, ax = plt.subplots(figsize=(W, 4.4))
 ax.imshow(np.where(P >= ALPHA, 0.25 + 0.5 * P, 0.0), cmap="RdYlGn", vmin=0, vmax=1, aspect="auto")
 for i in range(P.shape[0]):
     for j in range(P.shape[1]):
         ax.text(j, i, f"{P[i, j]:.3f}" if P[i, j] >= 0.0005 else "0", ha="center", va="center",
-                color="white" if P[i, j] < ALPHA else "black", fontsize=9)
-ax.set_xticks(range(len(names)), [wrap(n) for n in names], fontsize=9)
-ax.set_yticks(range(len(tests)), tests, fontsize=9)
+                color="white" if P[i, j] < ALPHA else "black", fontsize=8.5)
+ax.set_xticks(range(len(names)), [wrap(n) for n in names], fontsize=8)
+ax.set_yticks(range(len(tests)), tests, fontsize=8.5)
+ax.tick_params(length=0)
+for side in ax.spines.values():
+    side.set_visible(False)
+ax.set_xticks(np.arange(-0.5, len(names)), minor=True)
+ax.set_yticks(np.arange(-0.5, len(tests)), minor=True)
+ax.grid(which="minor", color="white", lw=1.5)
+ax.tick_params(which="minor", length=0)
 ax.grid(False)
-ax.set_title("P-значения тестов NIST SP 800-22 (красный — тест не пройден, P < 0,01)")
+ax.set_title("P-значения тестов NIST SP 800-22 (красный — тест не пройден)")
 save(fig, "nist_heatmap.png")
 
 # 5.2 Сжимаемость (верхняя оценка колмогоровской сложности)
-fig, ax = plt.subplots(figsize=(10, 4.4))
+fig, ax = plt.subplots(figsize=(W, 3.3))
 w = 0.26
 for k, (alg, col) in enumerate((("zlib", BLUE), ("bz2", ORANGE), ("lzma", GREEN))):
     vals = [stats["sources"][s]["compression"][alg] for s in names]
     ax.bar(np.arange(len(names)) + (k - 1) * w, vals, w, label=alg, color=col)
 ax.axhline(1.0, color=RED, lw=1, ls="--")
-ax.set_xticks(range(len(names)), [wrap(n) for n in names], fontsize=9)
-ax.set_ylabel("размер после сжатия / исходный размер")
+ax.set_xticks(range(len(names)), [wrap(n) for n in names], fontsize=8)
+ax.set_ylabel("доля от исходного размера")
 ax.set_title("Сжимаемость последовательностей — оценка сверху колмогоровской сложности")
-ax.legend(ncol=3)
+ax.set_ylim(0, 1.25)
+ax.legend(ncol=3, loc="upper center")
 save(fig, "compression.png")
 
 # 5.3 Гистограммы индексов победителей
-fig, axes = plt.subplots(1, 4, figsize=(13, 3.6))
+fig, axes = plt.subplots(2, 2, figsize=(W, 4.7), sharey=False)
+axes = axes.ravel()
 plots = [("Lottery (prevrandao, Hardhat)", BLUE), ("Commit-reveal", GREEN), ("Commit-reveal (1 честный)", ORANGE), ("Poseidon (вне сети)", PURPLE)]
 for ax, (name, col) in zip(axes, plots):
     e = stats["indices"][name]
@@ -216,15 +232,15 @@ for ax, (name, col) in zip(axes, plots):
     sd = math.sqrt(exp * (1 - 1 / N))
     ax.axhline(exp, color="black", lw=1)
     ax.axhspan(exp - 2 * sd, exp + 2 * sd, color="black", alpha=0.08)
-    ax.set_title(f"{name}\nχ² = {e['chi2']:.1f}, P = {e['p']:.2f}", fontsize=10)
+    ax.set_title(f"{name}\nχ² = {e['chi2']:.1f}, P = {e['p']:.2f}", fontsize=9)
+    ax.set_ylabel("число побед")
     ax.set_xticks(range(N))
     ax.set_xlabel("индекс победителя")
-axes[0].set_ylabel("число побед")
-fig.suptitle("Распределение индексов победителей (n = 10); полоса — ожидание ± 2σ", y=1.04, fontsize=12, fontweight="bold")
+fig.suptitle("Распределение индексов победителей (n = 10); линия — ожидание, полоса — ± 2σ", fontsize=9.5, fontweight="bold")
 save(fig, "winner_histograms.png")
 
 # 5.4 Besu: предопределённый победитель
-fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+fig, axes = plt.subplots(1, 2, figsize=(W, 3.15))
 ns = np.arange(2, 61)
 c = int(besu_const, 16)
 axes[0].step(ns, [c % int(k) for k in ns], where="mid", color=RED, label="C mod n")
@@ -234,18 +250,18 @@ axes[0].scatter([o[0] for o in obs], [o[1] for o in obs], color="black", zorder=
 axes[0].set_xlabel("число участников n")
 axes[0].set_ylabel("индекс победителя")
 axes[0].set_title("Besu QBFT: победитель = C mod n (C — константа)")
-axes[0].legend(fontsize=9)
+axes[0].legend()
 vals = [int(v, 16) % N for v in rnd["hardhatPrevrandao"][:120]]
 axes[1].plot(vals, ".", color=BLUE, label="Hardhat: prevrandao mod 10")
 axes[1].plot([c % N] * 120, "-", color=RED, label="Besu QBFT: prevrandao mod 10")
 axes[1].set_xlabel("номер блока")
 axes[1].set_ylabel("индекс победителя при n = 10")
 axes[1].set_title("Одно и то же выражение в двух сетях")
-axes[1].legend(fontsize=9, loc="upper right")
+axes[1].legend(loc="upper right")
 save(fig, "besu_predictability.png")
 
 # 5.5 Автокорреляция
-fig, ax = plt.subplots(figsize=(10, 4))
+fig, ax = plt.subplots(figsize=(W, 3.0))
 for name in ("prevrandao, Hardhat", "seed commit-reveal", "Poseidon(seed, entropy)", "счётчик (контроль)"):
     ax.plot(range(1, 33), stats["sources"][name]["autocorr"], marker="o", ms=3, label=name, color=COLORS[name])
 bound = 3 / math.sqrt(stats["sources"]["seed commit-reveal"]["bits"])
@@ -254,23 +270,23 @@ ax.set_ylim(-0.08, 0.08)
 ax.set_xlabel("сдвиг, бит")
 ax.set_ylabel("коэффициент автокорреляции")
 ax.set_title("Автокорреляция битовых последовательностей")
-ax.legend(fontsize=9, ncol=2)
+ax.legend(ncol=2)
 save(fig, "autocorrelation.png")
 
 # 5.6 Смещение mod n
-fig, ax = plt.subplots(figsize=(10, 4))
+fig, ax = plt.subplots(figsize=(W, 3.0))
 xs = [b["n"] for b in bias]
 for key, lab, col in (("tv16", "16 бит", RED), ("tv32", "32 бита", ORANGE), ("tv128", "128 бит (схема zk-SNARK)", PURPLE),
                       ("tv256", "256 бит (keccak256, prevrandao)", BLUE)):
     ax.semilogy(xs, [max(b[key], 1e-90) for b in bias], label=lab, color=col, lw=1)
 ax.set_xlabel("число участников n")
-ax.set_ylabel("расстояние полной вариации до равномерного")
+ax.set_ylabel("расстояние полной вариации")
 ax.set_title("Смещение распределения X mod n в зависимости от разрядности X")
-ax.legend(fontsize=9)
+ax.legend(ncol=2, loc="center", bbox_to_anchor=(0.55, 0.72))
 save(fig, "modulo_bias.png")
 
 # 5.7 Второй уровень NIST: доля прошедших подпоследовательностей
-fig, ax = plt.subplots(figsize=(11, 4.4))
+fig, ax = plt.subplots(figsize=(W, 3.0))
 lvl = {k: v["secondLevel"] for k, v in stats["sources"].items() if "secondLevel" in v}
 w = 0.8 / len(lvl)
 for k, (name, sl) in enumerate(lvl.items()):
@@ -278,9 +294,11 @@ for k, (name, sl) in enumerate(lvl.items()):
            label=name, color=COLORS[name])
 ax.axhline(next(iter(lvl.values()))["minProportion"], color=RED, ls="--", lw=1, label="нижняя граница NIST")
 ax.set_ylim(0, 1.08)
-ax.set_xticks(range(len(tests)), [textwrap.fill(t, 13, break_long_words=False) for t in tests], fontsize=8)
+short = ["Частотный", "Частотный\nв блоках", "Серий", "Длинной\nсерии", "Сериаль-\nный, P1", "Сериаль-\nный, P2",
+         "Прибл.\nэнтропии", "Сумм\n(прямой)", "Сумм\n(обратный)"]
+ax.set_xticks(range(len(tests)), short if len(short) == len(tests) else tests, fontsize=7.6)
 ax.set_ylabel("доля прошедших")
 ax.set_title("Доля подпоследовательностей (64 × 16 384 бит), прошедших тест")
-ax.legend(fontsize=8, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.2))
+fig.legend(*ax.get_legend_handles_labels(), ncol=3, loc="outside lower center")
 save(fig, "nist_proportion.png")
 print("Готово: experiments/results/randomness-stats.json")

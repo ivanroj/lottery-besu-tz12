@@ -15,7 +15,7 @@ import math
 import matplotlib.pyplot as plt
 import numpy as np
 
-from style import BLUE, GREEN, GREY, ORANGE, PURPLE, RED, RESULTS, save
+from style import BLUE, GREEN, GREY, ORANGE, PURPLE, RED, RESULTS, W, save
 
 rng = np.random.default_rng(20261122)
 out = {}
@@ -78,7 +78,7 @@ for k in range(1, 8):
 out["commitReveal"] = {"n": N, "rounds": ROUNDS, "depositInTickets": 2.0, "byCoalition": mc,
                        "thresholds": {str(k): deposit_threshold(N, k) for k in range(1, N)}}
 
-fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.3))
+fig, axes = plt.subplots(1, 2, figsize=(W, 3.15))
 ks = [r["k"] for r in mc]
 axes[0].plot(ks, [r["honest"] for r in mc], "--", color=GREY, label="честная игра: k / n")
 axes[0].plot(ks, [r["theoryM1"] for r in mc], color=BLUE, label="теория, 1 удержание")
@@ -87,7 +87,8 @@ axes[0].plot(ks, [r[f"mcM{min(k, 3)}"] for k, r in zip(ks, mc)], "s-", color=RED
 axes[0].set_xlabel("размер коалиции k (из n = 10)")
 axes[0].set_ylabel("вероятность победы коалиции")
 axes[0].set_title("Выгода от удержания секрета (залог 2 билета)")
-axes[0].legend(fontsize=9)
+axes[0].set_ylim(0, 1.04)
+axes[0].legend(loc="lower right", fontsize=7.5)
 
 ds = np.linspace(0, 40, 161)
 grid = np.array([[profit_theory(N, k, d) for d in ds] for k in range(1, N)])
@@ -98,7 +99,7 @@ axes[1].set_xlabel("залог D, в ценах билета (приз P = 10)")
 axes[1].set_ylabel("размер коалиции k")
 axes[1].set_title("Ожидаемая прибыль коалиции за раунд, билетов")
 axes[1].grid(False)
-axes[1].legend(fontsize=9, loc="lower right")
+axes[1].legend(loc="lower right")
 fig.colorbar(im, ax=axes[1])
 save(fig, "coalition_theory.png")
 
@@ -122,24 +123,25 @@ if coalition_path.exists():
                run["profitPerRoundInTickets"], profit))
     out["coalitionExperiment"] = {"n": n_e, "k": k_e, "threshold": deposit_threshold(n_e, k_e), "runs": rows}
 
-    fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.2))
+    fig, axes = plt.subplots(1, 2, figsize=(W, 3.15))
     labels = [("без атаки\nD = %g" if not r["attack"] else "атака\nD = %g") % r["depositInTickets"] for r in rows]
     x = np.arange(len(rows))
     axes[0].bar(x - 0.2, [r["winShare"] for r in rows], 0.4, color=BLUE, label="эксперимент в сети",
                 yerr=[1.96 * r["stdErr"] for r in rows], capsize=3)
     axes[0].bar(x + 0.2, [r["winShareTheory"] for r in rows], 0.4, color=ORANGE, label="модель")
     axes[0].axhline(k_e / n_e, color=GREY, ls="--", lw=1)
-    axes[0].set_xticks(x, labels)
+    axes[0].set_xticks(x, labels, fontsize=8)
     axes[0].set_ylabel("доля побед коалиции")
     axes[0].set_title("Коалиция %d из %d: доля выигранных раундов" % (k_e, n_e))
-    axes[0].legend(fontsize=9)
+    axes[0].set_ylim(0, 0.98)
+    axes[0].legend(loc="upper center", ncol=2)
     axes[1].bar(x - 0.2, [r["profitPerRoundInTickets"] for r in rows], 0.4, color=BLUE, label="эксперимент в сети")
     axes[1].bar(x + 0.2, [r["profitTheory"] for r in rows], 0.4, color=ORANGE, label="модель (ожидание)")
     axes[1].axhline(0, color="black", lw=0.8)
-    axes[1].set_xticks(x, labels)
+    axes[1].set_xticks(x, labels, fontsize=8)
     axes[1].set_ylabel("прибыль коалиции за раунд, билетов")
     axes[1].set_title("Порог залога D* = %.1f билета" % deposit_threshold(n_e, k_e))
-    axes[1].legend(fontsize=9)
+    axes[1].legend()
     save(fig, "coalition_experiment.png")
 
 
@@ -161,22 +163,22 @@ def min_bond(n, k, ticket=1.0):
 
 n_zk = 10
 bonds = np.linspace(0, 100, 201)
-fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.2))
+fig, axes = plt.subplots(1, 2, figsize=(W, 3.15))
 for k, c in zip([1, 3, 5, 7, 9], [BLUE, GREEN, ORANGE, PURPLE, RED]):
     axes[0].plot(bonds, [operator_abort_gain(n_zk, k, b) for b in bonds], color=c, label="k = %d, B* = %.1f" % (k, min_bond(n_zk, k)))
 axes[0].set_xlabel("залог организатора B, в ценах билета")
-axes[0].set_ylabel("ожидаемый выигрыш от срыва розыгрыша, билетов")
-axes[0].set_title("zk-лотерея: срыв проигранного розыгрыша (n = 10)")
-axes[0].legend(fontsize=9)
+axes[0].set_ylabel("ожидаемый выигрыш от срыва, билетов")
+axes[0].set_title("Срыв проигранного розыгрыша (n = 10)")
+axes[0].legend()
 ns = np.arange(2, 51)
-axes[1].plot(ns, [min_bond(n, n - 1) for n in ns], color=RED, label="худший случай k = n − 1: B* = n(n − 1)")
+axes[1].plot(ns, [min_bond(n, n - 1) for n in ns], color=RED, label="k = n − 1 (худший случай): B* = n(n − 1)")
 axes[1].plot(ns[::2], [min_bond(n, n // 2) for n in ns[::2]], color=BLUE, label="k = n / 2: B* = n")
 axes[1].plot(ns, [min_bond(n, 1) for n in ns], color=GREEN, label="k = 1")
 axes[1].set_yscale("log")
 axes[1].set_xlabel("максимальное число участников n (maxPlayers)")
 axes[1].set_ylabel("минимальный залог B*, билетов")
 axes[1].set_title("Требуемый залог организатора")
-axes[1].legend(fontsize=9)
+axes[1].legend(loc="lower right", bbox_to_anchor=(1.0, 0.07), fontsize=7.5)
 save(fig, "operator_bond.png")
 out["operatorBond"] = {"n": n_zk, "minBond": {str(k): min_bond(n_zk, k) for k in range(1, n_zk)},
                        "worstCase": {str(n): min_bond(n, n - 1) for n in (2, 6, 8, 10, 20, 50)}}
@@ -201,7 +203,7 @@ def qbft_censor_prob(n_val, f, window):
 
 
 windows = np.arange(1, 13)
-fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.2))
+fig, axes = plt.subplots(1, 2, figsize=(W, 3.15))
 for (n_val, f), c in zip([(4, 1), (7, 2), (10, 3)], [BLUE, GREEN, PURPLE]):
     axes[0].step(windows, [qbft_censor_prob(n_val, f, w) for w in windows], where="mid", color=c,
                  label="QBFT, N = %d, f = %d" % (n_val, f))
@@ -211,14 +213,14 @@ axes[0].set_yscale("symlog", linthresh=1e-6)
 axes[0].set_xlabel("длина окна раскрытия R, блоков")
 axes[0].set_ylabel("вероятность цензуры раскрытия")
 axes[0].set_title("Цензура reveal: QBFT и случайный выбор лидера")
-axes[0].legend(fontsize=8)
+axes[0].legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2, fontsize=7, columnspacing=1.0)
 for k, c in zip((1, 3, 5), [GREEN, ORANGE, RED]):
     axes[1].plot(qs, grind[k], color=c, label="билетов у коалиции: %d из 10" % k)
 axes[1].set_xscale("log", base=2)
-axes[1].set_xlabel("число перебираемых вариантов якорного блока q")
+axes[1].set_xlabel("число вариантов якорного блока q")
 axes[1].set_ylabel("вероятность победы коалиции")
 axes[1].set_title("Сговор организатора с валидатором якорного блока")
-axes[1].legend(fontsize=9)
+axes[1].legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), fontsize=7)
 save(fig, "permissioned_risks.png")
 out["censorship"] = {"qbft": {"%d/%d" % (f, n_val): [qbft_censor_prob(n_val, f, int(w)) for w in windows] for n_val, f in [(4, 1), (7, 2), (10, 3)]},
                      "randomLeader": {"%d/%d" % (f, n_val): [(f / n_val) ** int(w) for w in windows] for n_val, f in [(4, 1), (7, 2), (10, 3)]},

@@ -10,9 +10,10 @@ import json
 import math
 
 import matplotlib.pyplot as plt
+from matplotlib.ticker import NullFormatter
 import numpy as np
 
-from style import BLUE, GREEN, GREY, ORANGE, PURPLE, RED, RESULTS, save
+from style import BLUE, GREEN, GREY, ORANGE, PURPLE, RED, RESULTS, W, save
 
 rng = np.random.default_rng(916_2026)
 out = {}
@@ -72,7 +73,7 @@ out["countQuery"] = {"trueCount": true_count, "eps": eps_grid.tolist(), "laplace
 print("2. Число участников (истина %d): MAE Лапласа при ε=0.1 / 1: %.2f / %.2f; точность разностной атаки %.3f / %.3f" %
       (true_count, lap_mae[1], lap_mae[4], attack_acc[1], attack_acc[4]))
 
-fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.2))
+fig, axes = plt.subplots(1, 2, figsize=(W, 3.15))
 axes[0].loglog(eps_grid, lap_mae, "o", color=BLUE, label="механизм Лапласа, опыт")
 axes[0].loglog(eps_grid, 1 / eps_grid, "-", color=BLUE, alpha=0.6, label="теория: 1/ε")
 axes[0].loglog(eps_grid, geo_mae, "s", color=ORANGE, label="геометрический механизм, опыт")
@@ -81,7 +82,7 @@ axes[0].loglog(eps_grid, 2 * np.exp(-eps_grid) / (1 - np.exp(-2 * eps_grid)), "-
 axes[0].set_xlabel("параметр приватности ε")
 axes[0].set_ylabel("средняя абсолютная ошибка, участников")
 axes[0].set_title("Точность ответа «число участников раунда»")
-axes[0].legend(fontsize=9)
+axes[0].legend()
 axes[1].semilogx(eps_grid, attack_acc, "o", color=RED, label="успех атаки, опыт")
 axes[1].semilogx(eps_grid, attack_theory, "-", color=RED, alpha=0.6, label="теория: 1 − ½·e^(−ε/2)")
 axes[1].axhline(0.5, color=GREY, ls="--", lw=1, label="случайное угадывание")
@@ -89,12 +90,12 @@ axes[1].axhline(1.0, color="black", ls=":", lw=1, label="без защиты")
 axes[1].set_xlabel("параметр приватности ε")
 axes[1].set_ylabel("доля верных ответов противника")
 axes[1].set_title("Разностная атака на участие одной записи")
-axes[1].legend(fontsize=9)
+axes[1].legend()
 save(fig, "dp_count_query.png")
 
 # ---------- 3. Эмпирическая проверка гарантии: оценка потерь приватности по выборке ----------
 audit = {}
-fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.2))
+fig, axes = plt.subplots(1, 2, figsize=(W, 3.15))
 for ax, eps in zip(axes, (0.5, 1.0)):
     a = true_count + geometric(eps, 2_000_000)
     b = true_count - 1 + geometric(eps, 2_000_000)
@@ -117,8 +118,8 @@ for ax, eps in zip(axes, (0.5, 1.0)):
     ax.set_xlabel("опубликованное число участников")
     ax.set_ylabel("вероятность")
     ax.set_title("ε = %.1f: max |ln(P/Q)| = %.3f" % (eps, np.abs(loss).max()))
-    ax.legend(fontsize=9, loc="upper left")
-fig.subplots_adjust(wspace=0.45)
+    ax.set_ylim(0, ax.get_ylim()[1] * 1.3)
+    ax.legend(loc="upper left", fontsize=7.5)
 save(fig, "dp_audit.png")
 out["audit"] = audit
 print("3. Аудит геометрического механизма: max |ln(P/Q)| =", {k: round(v["maxAbsLoss"], 3) for k, v in audit.items()})
@@ -127,7 +128,7 @@ print("3. Аудит геометрического механизма: max |ln(
 total_by_account = tickets.sum(axis=0)                       # билетов на запись за все раунды
 bins = np.arange(0, 421, 30)
 hist_true, _ = np.histogram(total_by_account, bins=bins)
-fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.2))
+fig, axes = plt.subplots(1, 2, figsize=(W, 3.15))
 centers = (bins[:-1] + bins[1:]) / 2
 axes[0].bar(centers, hist_true, 26, color=GREY, alpha=0.5, label="истинная гистограмма")
 hist_err = {}
@@ -139,7 +140,7 @@ for eps, c, off in ((0.1, RED, -6), (1.0, BLUE, 6)):
 axes[0].set_xlabel("билетов куплено записью за 200 раундов")
 axes[0].set_ylabel("число учётных записей")
 axes[0].set_title("Публикация гистограммы активности")
-axes[0].legend(fontsize=9)
+axes[0].legend()
 
 # Сумма билетов: вклад одной записи усекается порогом C, чувствительность равна C.
 EPS_SUM = 0.05
@@ -154,12 +155,12 @@ axes[1].plot(clips, np.sqrt(2) * clips / EPS_SUM, color=BLUE, label="СКО шу
 axes[1].plot(clips, rmse, color=RED, lw=2, label="полная ошибка (RMSE)")
 axes[1].axvline(best, color=GREY, ls="--", lw=1)
 axes[1].annotate("оптимум C = %d" % best, (best, rmse.min()), xytext=(best + 25, rmse.min() * 2.2),
-                 arrowprops={"arrowstyle": "->", "color": GREY}, fontsize=9)
+                 arrowprops={"arrowstyle": "->", "color": GREY}, fontsize=8)
 axes[1].set_yscale("log")
 axes[1].set_xlabel("порог усечения вклада одной записи C, билетов")
 axes[1].set_ylabel("ошибка суммы, билетов")
 axes[1].set_title("Сумма проданных билетов (%d), ε = %.2f" % (true_sum, EPS_SUM))
-axes[1].legend(fontsize=9)
+axes[1].legend()
 save(fig, "dp_histogram_clipping.png")
 out["histogram"] = {"bins": bins.tolist(), "true": hist_true.tolist(), "meanAbsErrorPerBin": hist_err}
 out["clippedSum"] = {"eps": EPS_SUM, "trueSum": true_sum, "bestClip": best, "bestRMSE": float(rmse.min()),
@@ -174,14 +175,14 @@ basic = ks * EPS0
 advanced = np.sqrt(2 * ks * math.log(1 / DELTA)) * EPS0 + ks * EPS0 * (math.exp(EPS0) - 1)
 rho = EPS0 ** 2 / 2                                           # ε-ДП влечёт (ε²/2)-zCDP
 zcdp = ks * rho + 2 * np.sqrt(ks * rho * math.log(1 / DELTA))
-fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.2))
+fig, axes = plt.subplots(1, 2, figsize=(W, 3.15))
 axes[0].plot(ks, basic, color=RED, label="последовательная композиция: kε")
 axes[0].plot(ks, advanced, color=ORANGE, label="усиленная композиция (δ = 10⁻⁶)")
 axes[0].plot(ks, zcdp, color=GREEN, label="zCDP-учёт (δ = 10⁻⁶)")
 axes[0].set_xlabel("число опубликованных раундов k")
 axes[0].set_ylabel("накопленный ε")
 axes[0].set_title("Расход бюджета приватности, ε₀ = 0.1 на раунд")
-axes[0].legend(fontsize=9)
+axes[0].legend()
 out["composition"] = {"eps0": EPS0, "delta": DELTA,
                       "at": {str(k): {"basic": float(basic[k - 1]), "advanced": float(advanced[k - 1]), "zcdp": float(zcdp[k - 1])}
                              for k in (10, 50, 100, 200)}}
@@ -205,14 +206,16 @@ for m in sizes:
     rmse_local.append(float(np.sqrt(((est - bits.sum()) ** 2).mean())))
     rmse_central.append(float(np.sqrt((laplace(1 / EPS_L, 4000) ** 2).mean())))
 p1 = math.exp(EPS_L) / (1 + math.exp(EPS_L))
-axes[1].loglog(sizes, rmse_local, "o", color=PURPLE, label="локальная модель (рандомизированный ответ)")
+axes[1].loglog(sizes, rmse_local, "o", color=PURPLE, label="локальная модель, опыт")
 axes[1].loglog(sizes, np.sqrt(sizes * p1 * (1 - p1)) / (2 * p1 - 1), "-", color=PURPLE, alpha=0.6, label="теория: √(M·p(1−p))/(2p−1)")
-axes[1].loglog(sizes, rmse_central, "s", color=BLUE, label="центральная модель (Лаплас)")
+axes[1].loglog(sizes, rmse_central, "s", color=BLUE, label="центральная модель (Лаплас), опыт")
 axes[1].loglog(sizes, np.full(len(sizes), math.sqrt(2) / EPS_L), "-", color=BLUE, alpha=0.6, label="теория: √2/ε")
 axes[1].set_xlabel("число узлов M")
 axes[1].set_ylabel("RMSE оценки числа участников")
 axes[1].set_title("Цена отсутствия доверенного агрегатора, ε = 1")
-axes[1].legend(fontsize=8)
+axes[1].set_ylim(1, 400)
+axes[1].yaxis.set_minor_formatter(NullFormatter())
+axes[1].legend(loc="upper left", fontsize=7.5)
 save(fig, "dp_composition_local.png")
 out["localVsCentral"] = {"eps": EPS_L, "sizes": sizes.tolist(), "rmseLocal": rmse_local, "rmseCentral": rmse_central}
 print("6. Локальная и центральная модели при M = 500: RMSE %.1f против %.2f" % (rmse_local[3], rmse_central[3]))
@@ -246,21 +249,22 @@ for e in eps_em:
     alt = bids.copy()
     alt[-1] = 1.0
     lie_gain.append(float(exp_mech(alt, e)[-1] / exp_mech(bids, e)[-1]))
-fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.2))
+fig, axes = plt.subplots(1, 2, figsize=(W, 3.15))
 axes[0].semilogx(eps_em, welfare, color=BLUE, label="ожидаемая заявка победителя")
 axes[0].semilogx(eps_em, p_top, color=GREEN, label="вероятность победы наибольшей заявки")
 axes[0].axhline(bids.mean(), color=GREY, ls="--", lw=1)
 axes[0].axhline(bids.max(), color=GREY, ls=":", lw=1)
 axes[0].set_xlabel("параметр приватности ε")
 axes[0].set_title("От равновероятной лотереи к аукциону")
-axes[0].legend(fontsize=9)
+axes[0].set_ylim(0, 1.3)
+axes[0].legend(loc="upper left", fontsize=7.5)
 axes[1].loglog(eps_em, worst_loss, color=RED, lw=6, alpha=0.35, label="наибольшая потеря приватности (перебор)")
 axes[1].loglog(eps_em, eps_em, "--", color=RED, alpha=0.6, label="граница ε")
 axes[1].loglog(eps_em, np.log(lie_gain), color=PURPLE, label="ln выигрыша от завышения заявки")
 axes[1].set_xlabel("параметр приватности ε")
 axes[1].set_ylabel("логарифм отношения вероятностей")
 axes[1].set_title("ε ограничивает и утечку, и выгоду от обмана")
-axes[1].legend(fontsize=9)
+axes[1].legend()
 save(fig, "dp_exponential_mechanism.png")
 E5 = (0.01, 0.1, 1.0, 10.0, 100.0)
 out["exponentialMechanism"] = {"bids": bids.tolist(), "eps": list(E5),
